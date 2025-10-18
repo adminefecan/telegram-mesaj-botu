@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <title>💌 Sürpriz Bildirim</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to right, #ffdee9, #b5fffc);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .form-container {
+      background-color: white;
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      text-align: center;
+      width: 90%;
+      max-width: 400px;
+    }
+    input[type="text"], textarea {
+      width: 100%;
+      padding: 12px;
+      font-size: 16px;
+      margin-bottom: 20px;
+      border: 2px solid #ccc;
+      border-radius: 10px;
+    }
+    textarea {
+      resize: none;
+      height: 100px;
+    }
+    button {
+      background-color: #ff69b4;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      font-size: 16px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #e055a1;
+    }
+  </style>
+</head>
+	<script>
+  const urlParams = new URLSearchParams(window.location.search);
+  if (urlParams.get("success") === "1") {
+    alert("✅ Bildiriminiz başarıyla gönderildi!");
+  }
+</script>
+
+<body>
+  <div class="form-container">
+    <h2>💖 Sürpriz Not Gönder</h2>
+    <form method="POST" action="bildir.php">
+      <input type="text" name="isim" placeholder="Adınız" required>
+      <textarea name="mesaj" placeholder="Mesajınız (isteğe bağlı)"></textarea>
+      <button type="submit">💌 Gönder</button>
+    </form>
+  </div>
+</body>
+</html>
